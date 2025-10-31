@@ -6,10 +6,10 @@ services:
     container_name: gpp-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: Gpp@2024#Root!Secure
-      MYSQL_DATABASE: gpp_system
-      MYSQL_USER: gpp_user
-      MYSQL_PASSWORD: Gpp@2024#User!Secure
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-GppRootSecure2024}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-gpp_system}
+      MYSQL_USER: ${MYSQL_USER:-gpp_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-GppUserSecure2024}
     ports:
       - "3306:3306"
     volumes:
@@ -23,7 +23,7 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pGpp@2024#Root!Secure"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-GppRootSecure2024}"]
       timeout: 20s
       retries: 10
       interval: 30s
@@ -37,10 +37,10 @@ services:
     restart: unless-stopped
     environment:
       NODE_ENV: development
-      DATABASE_URL: mysql://gpp_user:Gpp%402024%23User!Secure@mysql:3306/gpp_system
-      JWT_SECRET: Gpp@2024#JWT!SuperSecretKey@123
+      DATABASE_URL: mysql://${MYSQL_USER:-gpp_user}:${MYSQL_PASSWORD:-GppUserSecure2024}@mysql:3306/${MYSQL_DATABASE:-gpp_system}
+      JWT_SECRET: ${JWT_SECRET:-GppJWTSecretKey2024SuperSecure}
       JWT_EXPIRES_IN: 24h
-      JWT_REFRESH_SECRET: Gpp@2024#Refresh!SuperSecretKey@456
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-GppJWTRefreshSecret2024}
       JWT_REFRESH_EXPIRES_IN: 7d
       PORT: 3333
       HOST: 0.0.0.0
