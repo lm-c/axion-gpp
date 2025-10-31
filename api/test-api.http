@@ -1,0 +1,154 @@
+### Testes da API GPP
+### Base URL: http://localhost:3333
+
+### Health Check - Verificar se o servidor está funcionando
+GET http://localhost:3333/health
+
+### Health Check - Verificar se o servidor está pronto
+GET http://localhost:3333/health/ready
+
+### Health Check - Verificar dependências
+GET http://localhost:3333/health/dependencies
+
+### Health Check - Métricas do sistema
+GET http://localhost:3333/health/metrics
+
+### Rota raiz - Informações básicas
+GET http://localhost:3333/
+
+###
+### Rotas de Autenticação
+###
+
+### Login - Administrador
+POST http://localhost:3333/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "admin",
+  "password": "admin123"
+}
+
+### Login - Operador
+POST http://localhost:3333/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "operador",
+  "password": "operador123"
+}
+
+### Verificar força da senha
+POST http://localhost:3333/api/auth/check-password-strength
+Content-Type: application/json
+
+{
+  "password": "Senha12"
+}
+
+###
+### Rotas de Usuários (requer autenticação)
+###
+
+### Listar todos os usuários (requer token)
+GET http://localhost:3333/api/users
+Authorization: Bearer {{token}}
+
+### Listar usuários com filtros
+GET http://localhost:3333/api/users?profile=OPERADOR&status=ATIVO&search=operador
+Authorization: Bearer {{token}}
+
+### Obter detalhes de um usuário
+GET http://localhost:3333/api/users/{userId}
+Authorization: Bearer {{token}}
+
+### Criar novo usuário
+POST http://localhost:3333/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "João da Silva",
+  "email": "joao.silva@example.com",
+  "cpf": "123.456.789-09",
+  "phone": "(11) 98765-4321",
+  "birthDate": "1990-01-15",
+  "login": "joao.silva",
+  "password": "Senha123!@#",
+  "profile": "OPERADOR",
+  "status": "ATIVO",
+  "accountValidityDate": "2024-12-31"
+}
+
+### Atualizar usuário
+PUT http://localhost:3333/api/users/{userId}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "João da Silva Santos",
+  "email": "joao.santos@example.com",
+  "phone": "(11) 91234-5678"
+}
+
+### Atualizar status do usuário
+PUT http://localhost:3333/api/users/{userId}/status
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "INATIVO"
+}
+
+### Upload de foto de perfil
+POST http://localhost:3333/api/users/{userId}/profile-photo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="profilePhoto"; filename="foto.jpg"
+Content-Type: image/jpeg
+
+[Binary data]
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
+
+### Remover foto de perfil
+DELETE http://localhost:3333/api/users/{userId}/profile-photo
+Authorization: Bearer {{token}}
+
+### Desativar usuário (soft delete)
+DELETE http://localhost:3333/api/users/{userId}
+Authorization: Bearer {{token}}
+
+###
+### Testes de Erro
+###
+
+### Login com credenciais inválidas
+POST http://localhost:3333/api/auth/login
+Content-Type: application/json
+
+{
+  "login": "usuario_invalido",
+  "password": "senha_errada"
+}
+
+### Acessar rota protegida sem token
+GET http://localhost:3333/api/users
+
+### Acessar rota protegida com token inválido
+GET http://localhost:3333/api/users
+Authorization: Bearer token_invalido
+
+### Criar usuário com dados inválidos
+POST http://localhost:3333/api/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "",
+  "email": "email_invalido",
+  "cpf": "123.456.789-00",
+  "login": "",
+  "password": "123"
+}

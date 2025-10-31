@@ -1,0 +1,56 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserProfile {
+  ADMINISTRADOR
+  OPERADOR
+
+  @@map("user_profile")
+}
+
+enum UserStatus {
+  ATIVO
+  INATIVO
+
+  @@map("user_status")
+}
+
+model User {
+  id                    String      @id @default(uuid())
+  fullName             String      @map("full_name") @db.VarChar(100)
+  email                String      @unique @db.VarChar(255)
+  cpf                  String      @unique @db.VarChar(14)
+  phone                String?     @db.VarChar(15)
+  birthDate            DateTime?   @map("birth_date") @db.Date
+  profilePhoto         String?     @map("profile_photo") @db.Text
+  login                String      @unique @db.VarChar(50)
+  passwordHash         String      @map("password_hash") @db.VarChar(255)
+  profile              UserProfile
+  status               UserStatus  @default(ATIVO)
+  accountValidityDate  DateTime?   @map("account_validity_date") @db.Date
+  createdAt            DateTime    @default(now()) @map("created_at")
+  updatedAt            DateTime    @updatedAt @map("updated_at")
+  lastLoginAt          DateTime?   @map("last_login_at")
+  loginAttempts        Int         @default(0) @map("login_attempts")
+  lockedUntil          DateTime?   @map("locked_until")
+  passwordResetToken   String?     @map("password_reset_token") @db.VarChar(255)
+  passwordResetExpires DateTime?   @map("password_reset_expires")
+  
+  @@index([email])
+  @@index([cpf])
+  @@index([login])
+  @@index([status])
+  @@index([profile])
+  @@index([createdAt])
+  @@map("users")
+}

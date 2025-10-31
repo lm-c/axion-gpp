@@ -1,0 +1,68 @@
+# Node.js / Next.js
+node_modules/
+app/node_modules/
+api/node_modules/
+
+# Next.js build outputs
+.next/
+app/.next/
+out/
+app/out/
+
+# Generic build/dist
+build/
+dist/
+app/dist/
+api/dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+app/.env
+app/.env.local
+api/.env
+api/.env.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.orig
+.eslintcache
+
+# Database local data
+mysql/data/
+postgres/data/
+
+# Uploads (keep .gitkeep)
+api/uploads/*
+!api/uploads/.gitkeep
+
+# Cache / temp
+.cache/
+.temp/
+.tmp/
+app/.next/cache/
+
+# Tests coverage
+coverage/
+.nyc_output/
+
+# Docker
+docker-compose.override.yml
+
+# TypeScript
+*.tsbuildinfo
